@@ -1,5 +1,6 @@
 
 import json
+import os
 import subprocess
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,8 +12,9 @@ PROJECT_DIR = BACKEND_DIR.parent
 FRONTEND_DIR = PROJECT_DIR / "frontend"
 EXECUTABLE = BACKEND_DIR / "build" / "cpu_simulator"
 
-HOST = "127.0.0.1"
-PORT = 8000
+# Hosting configuration
+HOST = "0.0.0.0"
+PORT = int(os.environ.get("PORT", 8000))
 
 
 class SimulatorHandler(SimpleHTTPRequestHandler):
@@ -83,7 +85,9 @@ class SimulatorHandler(SimpleHTTPRequestHandler):
                 burst = process["burstTime"]
 
                 if not process_id or len(process_id) > 30:
-                    raise ValueError("Process ID must contain 1 to 30 characters.")
+                    raise ValueError(
+                        "Process ID must contain 1 to 30 characters."
+                    )
 
                 if not isinstance(arrival, int) or isinstance(arrival, bool):
                     raise ValueError("Arrival time must be an integer.")
@@ -92,7 +96,9 @@ class SimulatorHandler(SimpleHTTPRequestHandler):
                     raise ValueError("Burst time must be an integer.")
 
                 if arrival < 0 or burst <= 0:
-                    raise ValueError("Arrival time must be non-negative and burst time must be positive.")
+                    raise ValueError(
+                        "Arrival time must be non-negative and burst time must be positive."
+                    )
 
                 if any(ch.isspace() for ch in process_id):
                     raise ValueError("Process ID cannot contain spaces.")
@@ -102,11 +108,19 @@ class SimulatorHandler(SimpleHTTPRequestHandler):
                 )
 
             if algorithm == "RR":
-                if not isinstance(quantum, int) or isinstance(quantum, bool) or quantum <= 0:
-                    raise ValueError("Round Robin requires a positive integer time quantum.")
+                if (
+                    not isinstance(quantum, int)
+                    or isinstance(quantum, bool)
+                    or quantum <= 0
+                ):
+                    raise ValueError(
+                        "Round Robin requires a positive integer time quantum."
+                    )
 
             if not EXECUTABLE.exists():
-                raise RuntimeError("C++ executable not found. Compile the backend first.")
+                raise RuntimeError(
+                    "C++ executable not found. Compile the backend first."
+                )
 
             command = [str(EXECUTABLE), algorithm]
 
@@ -154,7 +168,8 @@ if __name__ == "__main__":
     print("=" * 50)
     print("CPU SCHEDULING SIMULATOR")
     print("=" * 50)
-    print(f"Server running at: http://{HOST}:{PORT}")
+    print(f"Server listening on {HOST}:{PORT}")
+    print(f"Local access: http://127.0.0.1:{PORT}")
     print("Press Ctrl+C to stop the server.")
     print("=" * 50)
 

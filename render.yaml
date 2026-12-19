@@ -1,0 +1,22 @@
+
+services:
+  - type: web
+    name: neon-cpu-scheduling-simulator
+    runtime: python
+    plan: free
+
+    buildCommand: >
+      mkdir -p backend/build &&
+      g++ -std=c++17 -Wall -Wextra -Wpedantic
+      -Ibackend/include
+      backend/src/main.cpp
+      backend/src/core/Process.cpp
+      backend/src/dsa/DoublyLinkedList.cpp
+      backend/src/dsa/Queue.cpp
+      backend/src/dsa/CircularQueue.cpp
+      backend/src/dsa/Stack.cpp
+      backend/src/dsa/BinarySearchTree.cpp
+      backend/src/schedulers/Scheduler.cpp
+      -o backend/build/cpu_simulator
+
+    startCommand: python3 backend/server.py
