@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090D16">
+    <title>Neon CPU | Scheduling Command Center</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="6" y="6" width="12" height="12" rx="2"/>
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+                    <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <span class="brand-title">NEON CPU</span>
+                <span class="brand-subtitle">COMMAND CENTER</span>
+            </div>
+            <span class="brand-dot"></span>
+        </div>
+
+        <div class="sidebar-status">
+            <span class="tech-label">SYSTEM STATUS</span>
+            <div class="status-line">
+                <span id="sidebarStatusDot" class="status-dot online"></span>
+                <span id="sidebarStatusText">READY</span>
+            </div>
+        </div>
+
+        <nav class="nav-list">
+            <span class="nav-group-label">WORKSPACE</span>
+
+            <a class="nav-item active" href="#overview" data-section="overview">
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </a>
+
+            <a class="nav-item" href="#process-monitor" data-section="process-monitor">
+                <span class="nav-icon">▤</span>
+                <span>Process Monitor</span>
+            </a>
+
+            <a class="nav-item" href="#scheduler-control" data-section="scheduler-control">
+                <span class="nav-icon">▷</span>
+                <span>Simulation</span>
+            </a>
+
+            <a class="nav-item" href="#execution-trace" data-section="execution-trace">
+                <span class="nav-icon">⌁</span>
+                <span>Execution Trace</span>
+            </a>
+
+            <a class="nav-item" href="#dsaVisualizationSection" data-section="dsaVisualizationSection">
+                <span class="nav-icon">⌘</span>
+                <span>DSA Visualizer</span>
+            </a>
+
+            <a class="nav-item" href="#comparison" data-section="comparison">
+                <span class="nav-icon">▥</span>
+                <span>Comparison</span>
+            </a>
+
+            <a class="nav-item" href="#about-project" data-section="about-project">
+                <span class="nav-icon">ⓘ</span>
+                <span>About Project</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="telemetry-row">
+                <span>CPU CORE</span>
+                <strong>SINGLE · C++17</strong>
+            </div>
+            <div class="telemetry-row">
+                <span>ACTIVE ALGO</span>
+                <strong id="sidebarAlgo">FCFS</strong>
+            </div>
+            <div class="telemetry-row">
+                <span>PROCESS QUEUE</span>
+                <strong id="sidebarCount">0 NODES</strong>
+            </div>
+            <div class="telemetry-row">
+                <span>CUSTOM DSAs</span>
+                <strong class="accent-cyan">5 ACTIVE</strong>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="sidebarToggle" class="icon-btn mobile-only" type="button" aria-label="Toggle navigation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <div>
+                    <span class="tech-label">CPU CORE // SCHEDULING ENGINE</span>
+                    <h1>Neon CPU Command Center</h1>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <span class="engine-chip">C++17 · CUSTOM DSAs</span>
+                <span id="sysStatusPill" class="status-pill ready">SYSTEM READY</span>
+            </div>
+        </header>
+
+        <main class="container">
+
+            <!-- OVERVIEW -->
+            <section class="page-view active" id="overview">
+                <div class="page-heading">
+                    <div>
+                        <span class="tech-label">TELEMETRY // OVERVIEW</span>
+                        <h2>Performance Overview</h2>
+                        <p>Monitor your CPU scheduling environment and simulation metrics.</p>
+                    </div>
+                    <span class="panel-badge">LIVE DASHBOARD</span>
+                </div>
+
+                <div class="metrics">
+                    <div class="metric-card">
+                        <span class="metric-label">Average Waiting Time</span>
+                        <strong id="avgWaiting">--</strong>
+                        <span class="metric-sub">Time units per process</span>
+                    </div>
+
+                    <div class="metric-card cyan">
+                        <span class="metric-label">Average Turnaround Time</span>
+                        <strong id="avgTurnaround">--</strong>
+                        <span class="metric-sub">Completion − Arrival</span>
+                    </div>
+
+                    <div class="metric-card neutral">
+                        <span class="metric-label">Loaded Processes</span>
+                        <strong id="metricProcesses">0</strong>
+                        <span class="metric-sub">Stored in Doubly Linked List</span>
+                    </div>
+
+                    <div class="metric-card neutral">
+                        <span class="metric-label">Selected Scheduler</span>
+                        <strong id="metricAlgorithm">FCFS</strong>
+                        <span class="metric-sub">FCFS · SJF · Round Robin</span>
+                    </div>
+                </div>
+
+                <div class="panel welcome-panel">
+                    <span class="tech-label">SYSTEM CONTROL // QUICK ACCESS</span>
+                    <h2>Welcome to Neon CPU</h2>
+                    <p>
+                        A CPU scheduling simulator powered by a C++17 backend
+                        and five custom data structures.
+                    </p>
+                    <div class="quick-actions">
+                        <button type="button" class="btn-primary" data-go="process-monitor">
+                            Manage Processes →
+                        </button>
+                        <button type="button" class="secondary" data-go="scheduler-control">
+                            Run Simulation →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overview-info-grid">
+                    <div class="info-card">
+                        <span class="tech-label">SCHEDULING ALGORITHMS</span>
+                        <h3>3 Algorithms</h3>
+                        <p>FCFS, Shortest Job First and Round Robin.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="tech-label">DATA STRUCTURES</span>
+                        <h3>5 Custom DSAs</h3>
+                        <p>DLL, Queue, Circular Queue, Stack and BST.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROCESS MONITOR -->
+            <section class="page-view" id="process-monitor">
+                <div class="page-heading">
+                    <div>
+                        <span class="tech-label">INPUT MODULE // PROCESS MONITOR</span>
+                        <h2>Process Management</h2>
+                        <p>Add and manage processes before executing a scheduling algorithm.</p>
+                    </div>
+                    <span class="panel-badge">DLL + BST INDEX</span>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="tech-label">NEW PROCESS</span>
+                            <h2>Add Process</h2>
+                        </div>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="field-wrap">
+                            <label class="field-label" for="processId">PROCESS ID</label>
+                            <input id="processId" placeholder="e.g. P1">
+                        </div>
+                        <div class="field-wrap">
+                            <label class="field-label" for="arrivalTime">ARRIVAL TIME</label>
+                            <input id="arrivalTime" type="number" min="0" placeholder="0">
+                        </div>
+                        <div class="field-wrap">
+                            <label class="field-label" for="burstTime">BURST TIME</label>
+                            <input id="burstTime" type="number" min="1" placeholder="5">
+                        </div>
+                        <button id="addProcessBtn" type="button" class="btn-primary add-btn">
+                            <span>＋ Add Process</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="tech-label">PROCESS DATABASE</span>
+                            <h2>Loaded Processes</h2>
+                        </div>
+                        <span class="panel-badge subtle">PROCESS TABLE</span>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Process ID</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="processTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- SIMULATION -->
+            <section class="page-view" id="scheduler-control">
+                <div class="page-heading">
+                    <div>
+                        <span class="tech-label">DISPATCH // SCHEDULER CONTROL</span>
+                        <h2>Simulation Control</h2>
+                        <p>Choose an algorithm and execute the CPU scheduling simulation.</p>
+                    </div>
+                    <span class="panel-badge">C++17 ENGINE</span>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="tech-label">CONFIGURATION</span>
+                            <h2>Scheduling Settings</h2>
+                        </div>
+                    </div>
+
+                    <div class="settings">
+                        <label>
+                            <span class="field-label">SCHEDULING ALGORITHM</span>
+                            <select id="algorithm">
+                                <option value="FCFS">First Come First Serve (FCFS)</option>
+                                <option value="SJF">Shortest Job First (Non-Preemptive)</option>
+                                <option value="RR">Round Robin (RR)</option>
+                            </select>
+                        </label>
+
+                        <label id="quantumContainer" class="hidden">
+                            <span class="field-label">TIME QUANTUM</span>
+                            <input id="quantum" type="number" min="1" value="2">
+                        </label>
+                    </div>
+
+                    <div class="actions">
+                        <button id="runBtn" type="button" class="btn-primary">
+                            <span>▷ Run Simulation</span>
+                        </button>
+                        <button id="compareBtn" type="button" class="secondary">
+                            <span>Compare Algorithms</span>
+                        </button>
+                        <button id="sampleBtn" type="button" class="secondary">
+                            <span>↓ Load Sample</span>
+                        </button>
+                        <button id="clearBtn" type="button" class="danger">
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+
+                    <p id="status" class="status-line-msg"></p>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="tech-label">EXECUTION MONITOR</span>
+                            <h2>Simulation Output</h2>
+                        </div>
+                        <span class="panel-badge subtle">GANTT TIMELINE</span>
+                    </div>
+                    <p class="stack-subtitle">
+                        Run a simulation to generate the CPU execution timeline.
+                    </p>
+                    <div id="ganttChart" class="gantt-chart">
+                        Run a simulation to see the Gantt chart.
+                    </div>
+                </section>
+            </section>
+
+            <!-- EXECUTION TRACE -->
+            <section class="page-view" id="execution-trace">
+                <div class="page-heading">
+                    <div>
+                        <span class="tech-label">CPU CORE // EXECUTION TRACE</span>
+                        <h2>Execution Analysis</h2>
+                        <p>Inspect the Gantt chart, process timings and execution history.</p>
+                    </div>
+                    <span class="panel-badge">TRACE MONITOR</span>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="tech-label">CPU TIMELINE</span>
+                            <h2>Gantt Chart</h2>
+                        </div>
+                        <span class="panel-badge subtle">EXECUTION ORDER</span>
+                    </div>
+                    <div id="ganttChartTrace" class="gantt-chart">
+                        Open Simulation to view the Gantt chart.
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="tech-label">ANALYTICS // PROCESS METRICS</span>
+                            <h2>Process Results</h2>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>AT</th>
+                                    <th>BT</th>
+                                    <th>ST</th>
+                                    <th>CT</th>
+                                    <th>TAT</th>
+                                    <th>WT</th>
+                                    <th>RT</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="tech-label">HISTORY BUFFER // LIFO STACK</span>
+                            <h2>Execution History</h2>
+                        </div>
+                        <span class="panel-badge crimson-subtle">LIFO ORDER</span>
+                    </div>
+                    <p class="stack-subtitle">
+                        Completed processes are pushed onto a custom LIFO Stack.
+                        The last completed process appears first when popped.
+                    </p>
+                    <div id="executionHistory" class="stack-history">
+                        Run a simulation to see the execution history.
+                    </div>
+                </section>
+            </section>
+
+            <!-- DSA VISUALIZER -->
+            <section class="page-view" id="dsaVisualizationSection">
+                <div class="page-heading">
+                    <div>
+                        <span class="tech-label">SUBSYSTEM MONITOR // CUSTOM C++ DSAs</span>
+                        <h2>DSA Visualizer</h2>
+                        <p>Inspect the actual data structures used by the scheduling engine.</p>
+                    </div>
+                    <span class="panel-badge">5 DATA STRUCTURES</span>
+                </div>
+
+                <p class="stack-subtitle">
+                    These visualizations use trace data returned by the C++ backend.
+                    They are not placeholder demonstrations.
+                </p>
+
+                <div class="dsa-grid">
+
+                    <!-- DOUBLY LINKED LIST -->
+                    <article class="dsa-card dsa-card-wide">
+                        <div class="dsa-card-header">
+                            <div class="dsa-title-group">
+                                <span class="tech-label">NODE STORE // BIDIRECTIONAL</span>
+                                <h3>1. Doubly Linked List</h3>
+                            </div>
+                            <span id="dllBadge" class="dsa-status-badge idle">Waiting</span>
+                        </div>
+                        <p class="dsa-desc">
+                            Stores input processes as nodes connected in both directions
+                            using <code>prev</code> and <code>next</code> pointers.
+                        </p>
+                        <div id="dllViz" class="dsa-viz-body">
+                            Run a simulation to inspect the Doubly Linked List.
+                        </div>
+                    </article>
+
+                    <!-- QUEUE -->
+                    <article class="dsa-card">
+                        <div class="dsa-card-header">
+                            <div class="dsa-title-group">
+                                <span class="tech-label">READY BUFFER // FIFO</span>
+                                <h3>2. Queue (FCFS)</h3>
+                            </div>
+                            <span id="queueBadge" class="dsa-status-badge idle">Waiting</span>
+                        </div>
+                        <p class="dsa-desc">
+                            Follows FIFO. Processes enter from the REAR and leave
+                            from the FRONT.
+                        </p>
+                        <div id="queueControls" class="dsa-controls hidden"></div>
+                        <div id="queueViz" class="dsa-viz-body">
+                            Run FCFS to inspect Queue operations.
+                        </div>
+                    </article>
+
+                    <!-- CIRCULAR QUEUE -->
+                    <article class="dsa-card">
+                        <div class="dsa-card-header">
+                            <div class="dsa-title-group">
+                                <span class="tech-label">RING BUFFER // MODULO</span>
+                                <h3>3. Circular Queue</h3>
+                            </div>
+                            <span id="cqBadge" class="dsa-status-badge idle">Waiting</span>
+                        </div>
+                        <p class="dsa-desc">
+                            Used by Round Robin. Uses circular indexing and re-enqueues
+                            processes with remaining burst time.
+                        </p>
+                        <div id="cqControls" class="dsa-controls hidden"></div>
+                        <div id="cqViz" class="dsa-viz-body">
+                            Run Round Robin to inspect Circular Queue operations.
+                        </div>
+                    </article>
+
+                    <!-- STACK -->
+                    <article class="dsa-card">
+                        <div class="dsa-card-header">
+                            <div class="dsa-title-group">
+                                <span class="tech-label">TRACE BUFFER // LIFO</span>
+                                <h3>4. Stack</h3>
+                            </div>
+                            <span id="stackVizBadge" class="dsa-status-badge idle">Waiting</span>
+                        </div>
+                        <p class="dsa-desc">
+                            Completed processes are pushed onto the stack and popped
+                            in reverse completion order.
+                        </p>
+                        <div id="stackViz" class="dsa-viz-body">
+                            Run a simulation to inspect the Stack.
+                        </div>
+                    </article>
+
+                    <!-- BST -->
+                    <article class="dsa-card dsa-card-wide">
+                        <div class="dsa-card-header">
+                            <div class="dsa-title-group">
+                                <span class="tech-label">INDEX ENGINE // BST</span>
+                                <h3>5. Binary Search Tree</h3>
+                            </div>
+                            <span id="bstBadge" class="dsa-status-badge idle">Waiting</span>
+                        </div>
+                        <p class="dsa-desc">
+                            Indexes processes by ID. Smaller IDs go left, larger IDs
+                            go right. Inorder traversal produces sorted IDs.
+                        </p>
+
+                        <div class="bst-search-bar">
+                            <input id="bstSearchInput" type="text" placeholder="Search Process ID (e.g. P2)">
+                            <button id="bstSearchBtn" type="button" class="secondary">Trace Search</button>
+                            <button id="bstClearSearchBtn" type="button" class="secondary">Reset Path</button>
+                        </div>
+
+                        <div id="bstSearchStatus" class="bst-search-status"></div>
+                        <div id="bstViz" class="dsa-viz-body">
+                            Run a simulation to inspect the Binary Search Tree.
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- COMPARISON -->
+            <section class="page-view" id="comparison">
+                <div class="page-heading">
+                    <div>
+                        <span class="tech-label">BENCHMARK // SCHEDULER SUITE</span>
+                        <h2>Algorithm Comparison</h2>
+                        <p>Compare scheduling performance using waiting and turnaround times.</p>
+                    </div>
+                    <span class="panel-badge">BENCHMARK</span>
+                </div>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="tech-label">PERFORMANCE ANALYSIS</span>
+                            <h2>Algorithm Results</h2>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Average Waiting Time</th>
+                                    <th>Average Turnaround Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- ABOUT -->
+            <section class="page-view" id="about-project">
+                <div class="page-heading">
+                    <div>
+                        <span class="tech-label">PROJECT INFORMATION</span>
+                        <h2>About Neon CPU</h2>
+                        <p>A data-structure-driven CPU scheduling simulator.</p>
+                    </div>
+                    <span class="panel-badge">C++17 PROJECT</span>
+                </div>
+
+                <section class="panel">
+                    <span class="tech-label">PROJECT OVERVIEW</span>
+                    <h2>CPU Scheduling Simulator</h2>
+                    <p class="about-description">
+                        Neon CPU is a CPU scheduling simulator designed to demonstrate
+                        how operating systems allocate CPU time to processes.
+                        It implements scheduling algorithms using custom C++ data
+                        structures and provides an interactive frontend for observing
+                        execution and performance.
+                    </p>
+                </section>
+
+                <div class="about-grid">
+                    <div class="info-card">
+                        <span class="tech-label">BACKEND</span>
+                        <h3>C++17</h3>
+                        <p>Scheduling algorithms and custom data structures.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="tech-label">FRONTEND</span>
+                        <h3>HTML · CSS · JS</h3>
+                        <p>Interactive dashboard and visualizations.</p>
+                    </div>
+                    <div class="info-card">
+                        <span class="tech-label">SERVER</span>
+                        <h3>Python</h3>
+                        <p>HTTP server and backend API communication.</p>
+                    </div>
+                </div>
+
+                <section class="panel">
+                    <span class="tech-label">IMPLEMENTED DATA STRUCTURES</span>
+                    <h2>Custom DSA Modules</h2>
+                    <ul class="about-list">
+                        <li>Doubly Linked List — process management</li>
+                        <li>Queue — FCFS scheduling</li>
+                        <li>Circular Queue — Round Robin scheduling</li>
+                        <li>Stack — execution history</li>
+                        <li>Binary Search Tree — process ID indexing</li>
+                    </ul>
+                </section>
+
+                <section class="panel">
+                    <span class="tech-label">SCHEDULING MODULES</span>
+                    <h2>Available Algorithms</h2>
+                    <ul class="about-list">
+                        <li>First Come First Serve (FCFS)</li>
+                        <li>Shortest Job First (Non-Preemptive)</li>
+                        <li>Round Robin (RR)</li>
+                    </ul>
+                </section>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>NEON CPU COMMAND CENTER · C++17 ENGINE · CUSTOM DSA PROJECT</p>
+        </footer>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
